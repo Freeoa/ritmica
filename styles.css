@@ -251,3 +251,6 @@ main{padding:clamp(14px,2.2vw,32px) clamp(14px,2.2vw,32px) 60px clamp(14px,2.2vw
 /* Botón de acceso a la app */
 .login-btn{position:fixed;top:max(14px,env(safe-area-inset-top));right:clamp(14px,2.2vw,32px);z-index:40;padding:12px 24px;border-radius:99px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;box-shadow:0 8px 24px rgba(6,18,38,.25);transition:background .3s,color .3s,transform .4s var(--ease)}
 .login-btn:hover{background:var(--lime);color:#000;transform:translateY(-2px)}
+
+.week__cols em{display:block;font-style:normal;font-size:11px;color:var(--ink2);margin-top:2px}
+.step-text{max-width:56ch;margin:14px 0 0;color:var(--ink2)}

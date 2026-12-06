@@ -43,10 +43,16 @@ if (hero && !reduce && matchMedia('(pointer:fine)').matches) {
 
 // Pasos "Un día en Rítmica"
 const labels = ['DINOS CÓMO LLEGAS', 'ENTRENA CON GUÍA', 'MIRA CÓMO AVANZAS'];
+const texts = [
+  'Antes de entrenar cuentas en 10 segundos cómo has dormido y si algo te duele. La sesión se ajusta a ti.',
+  'Pantalla grande, temporizador y descanso con cuenta atrás, para usarla con el móvil en el suelo.',
+  'Pruebas de flexibilidad y fuerza, carga semanal y gráficos para ver cómo cambia todo con las semanas.',
+];
 $$('.steps button').forEach((b) =>
   b.addEventListener('click', () => {
     $$('.steps button').forEach((x) => x.classList.toggle('is-on', x === b));
     $('#stepLabel').textContent = labels[+b.dataset.step];
+    $('#stepText').textContent = texts[+b.dataset.step];
   })
 );
 
@@ -71,11 +77,6 @@ $$('.faq details').forEach((d) =>
 );
 
 // Botón de tema: alterna el fondo de marco (claro/oscuro) de la página
-const tb = $('#themeBtn');
-tb?.addEventListener('click', () => {
-  document.body.style.background = document.body.style.background ? '' : '#0a1630';
-});
-
 // Si Supabase devuelve aquí al usuario (confirmación de correo o recuperar contraseña), lo llevamos a la app con sus parámetros.
 if (/[?&]code=|[?&]error|type=recovery|access_token=/.test(location.search + location.hash)) {
   location.replace('app/' + location.search + location.hash);
