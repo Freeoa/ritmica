@@ -20,10 +20,11 @@
         var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         document.querySelector('meta[name=theme-color]').setAttribute('content', dark ? '#0a0a0c' : '#e9e9ec');
+        document.querySelector('meta[name=color-scheme]').setAttribute('content', dark ? 'dark' : 'only light');
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-BZDw2c1U.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CviZ5XYs.css">
+    <script type="module" crossorigin src="./assets/index-D4gQhand.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dh0clguZ.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
