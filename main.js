@@ -8,23 +8,10 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add('is-in');
-    if (e.target.matches('.stat')) countUp($('.stat__n', e.target));
     io.unobserve(e.target);
   });
 }, { threshold: 0.15 });
 $$('.reveal, .week').forEach((el) => io.observe(el));
-
-function countUp(el) {
-  if (!el) return;
-  const to = +el.dataset.count, t0 = performance.now(), d = 1100;
-  if (reduce) { el.textContent = to; return; }
-  const tick = (t) => {
-    const p = Math.min((t - t0) / d, 1);
-    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
 
 // Parallax suave del hero con el ratón (solo con puntero fino)
 const hero = $('.hero');
